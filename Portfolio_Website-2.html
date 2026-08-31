@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenji's Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#08111f;color:#fff;scroll-behavior:smooth}
+header{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+background:linear-gradient(135deg,#0ea5e9,#312e81,#020617);text-align:center;padding:20px}
+header img{width:180px;height:180px;border-radius:50%;border:5px solid #67e8f9;object-fit:cover}
+h1{font-size:48px}
+nav{position:fixed;top:0;width:100%;background:#0008;padding:12px;text-align:center;backdrop-filter:blur(10px);z-index:50}
+nav a{color:white;text-decoration:none;margin:0 12px}
+section{padding:60px 20px;max-width:900px;margin:auto}
+.card{background:#132033;border:1px solid #244;padding:18px;border-radius:16px;margin:14px 0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
+.skill{margin:16px 0}
+.bar{height:10px;background:#233;border-radius:20px}
+.fill{height:10px;background:#22d3ee;border-radius:20px}
+button{background:#06b6d4;color:white;border:none;padding:12px 20px;border-radius:30px;cursor:pointer}
+footer{background:#020617;text-align:center;padding:30px}
+
+/* --- Edit mode --- */
+#edit-toolbar{position:fixed;bottom:0;left:0;width:100%;background:#0b1524;border-top:1px solid #244;
+padding:10px 16px;display:flex;gap:10px;justify-content:center;align-items:center;z-index:100;flex-wrap:wrap}
+#edit-toolbar button{padding:10px 18px;font-size:14px}
+#edit-toggle{background:#f59e0b}
+#edit-toggle.on{background:#ef4444}
+#download-btn{background:#22c55e}
+body.editing [contenteditable="true"]{outline:1px dashed #67e8f9;outline-offset:3px;cursor:text;border-radius:4px}
+body.editing [contenteditable="true"]:hover{outline:2px dashed #22d3ee}
+body.editing img.editable-img{cursor:pointer;position:relative;filter:brightness(0.85)}
+body.editing img.editable-img:hover{filter:brightness(0.6)}
+.img-hint{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#0009;color:#fff;
+padding:6px 14px;border-radius:20px;font-size:13px;z-index:60;display:none}
+body.editing .img-hint{display:block}
+body{padding-bottom:0}
+body.editing{padding-bottom:70px}
+</style>
+</head>
+<body>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="img-hint">✏️ Edit mode is on — click any text to type, click any photo to replace it</div>
+
+<header id="home">
+<img class="editable-img" src="https://placehold.co/180x180?text=YOUR+PHOTO">
+<h1 contenteditable="true">Kenji</h1>
+<p contenteditable="true">Future Cyber Security Professional</p>
+<p contenteditable="true" style="margin:15px 0">Replace this with your own tagline.</p>
+<button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Explore My Portfolio</button>
+</header>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+<p contenteditable="true">Write your story, dreams, hobbies, birthday, school, and goals here.</p>
+</div>
+</section>
+
+<section>
+<h2>Education</h2>
+<div class="card" contenteditable="true">🎓 Senior High School — YOUR SCHOOL NAME</div>
+<div class="card" contenteditable="true">🏫 Junior High School — YOUR PREVIOUS SCHOOL</div>
+</section>
+
+<section>
+<h2>Skills</h2>
+<div class="skill"><span contenteditable="true">Cyber Security</span><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+<div class="skill"><span contenteditable="true">Programming</span><div class="bar"><div class="fill" style="width:80%"></div></div></div>
+<div class="skill"><span contenteditable="true">Graphic Design</span><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+</section>
+
+<section id="gallery">
+<h2>Photo Gallery</h2>
+<div class="gallery">
+<img class="editable-img" src="https://placehold.co/300x300?text=Photo+1">
+<img class="editable-img" src="https://placehold.co/300x300?text=Photo+2">
+<img class="editable-img" src="https://placehold.co/300x300?text=Photo+3">
+<img class="editable-img" src="https://placehold.co/300x300?text=Photo+4">
+</div>
+</section>
+
+<section>
+<h2>Projects &amp; Achievements</h2>
+<div class="card"><b contenteditable="true">Research Project</b><br><span contenteditable="true">Add your research details here.</span></div>
+<div class="card"><b contenteditable="true">Certificates</b><br><span contenteditable="true">Add awards and achievements here.</span></div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="card">
+<p contenteditable="true">📘 Facebook: YOUR FACEBOOK LINK</p>
+<p contenteditable="true">📸 Instagram: @YOURUSERNAME</p>
+<p contenteditable="true">📧 Email: your@email.com</p>
+<p contenteditable="true">📱 Phone: +63 XXX XXX XXXX</p>
+<button onclick="window.open('https://facebook.com','_blank')">Facebook</button>
+<button onclick="window.open('https://instagram.com','_blank')">Instagram</button>
+<button onclick="window.location='mailto:your@email.com'">Email Me</button>
+</div>
+</section>
+
+<section style="text-align:center">
+<h2>Resume</h2>
+<button onclick="alert('Replace this button with your resume PDF link.')">Download My Resume</button>
+</section>
+
+<footer>
+<p contenteditable="true">© 2026 Kenji • Personal Portfolio Website</p>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Back to Top</button>
+</footer>
+
+<div id="edit-toolbar">
+<button id="edit-toggle">✏️ Turn Edit Mode ON</button>
+<button id="download-btn">⬇ Download My Edited Site</button>
+</div>
+
+<input type="file" id="img-input" accept="image/*" style="display:none">
+
+<script>
+const body = document.body;
+const toggleBtn = document.getElementById('edit-toggle');
+const downloadBtn = document.getElementById('download-btn');
+const imgInput = document.getElementById('img-input');
+let activeImg = null;
+
+toggleBtn.addEventListener('click', () => {
+  const on = body.classList.toggle('editing');
+  toggleBtn.textContent = on ? '✅ Edit Mode ON (click to stop)' : '✏️ Turn Edit Mode ON';
+  toggleBtn.classList.toggle('on', on);
+});
+
+document.querySelectorAll('img.editable-img').forEach(img => {
+  img.addEventListener('click', () => {
+    if (!body.classList.contains('editing')) return;
+    activeImg = img;
+    imgInput.click();
+  });
+});
+
+imgInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file || !activeImg) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => { activeImg.src = ev.target.result; };
+  reader.readAsDataURL(file);
+  imgInput.value = '';
+});
+
+downloadBtn.addEventListener('click', () => {
+  const wasEditing = body.classList.contains('editing');
+  body.classList.remove('editing');
+  toggleBtn.textContent = '✏️ Turn Edit Mode ON';
+  toggleBtn.classList.remove('on');
+
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+
+  const htmlString = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([htmlString], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'My_Portfolio_Website.html';
+  a.click();
+  URL.revokeObjectURL(url);
+
+  if (wasEditing) {
+    body.classList.add('editing');
+    toggleBtn.textContent = '✅ Edit Mode ON (click to stop)';
+    toggleBtn.classList.add('on');
+  }
+});
+</script>
+</body>
+</html>
