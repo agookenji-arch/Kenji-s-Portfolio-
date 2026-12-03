@@ -1,0 +1,20 @@
+PEACH MANGO PIE MANAGEMENT SYSTEM
+
+IMPORTANT: Do NOT double-click app.js.
+That file is JavaScript for the web browser. If you double-click it, Windows may show a Windows Script Host syntax error.
+
+TO OPEN THE WEBSITE ON YOUR COMPUTER:
+1. Extract this ZIP file first.
+2. Open the extracted peach-mango-pie-system-fixed folder.
+3. Double-click OPEN SYSTEM.bat OR index.html.
+4. Do not open app.js directly.
+
+BEFORE LOGIN WILL WORK:
+1. Open config.js in Notepad.
+2. Replace YOUR_SUPABASE_PROJECT_URL with your Supabase Project URL.
+3. Replace YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY with your Supabase anon/public or publishable key.
+4. Save config.js.
+5. Run supabase/schema.sql in the Supabase SQL Editor.
+
+Do not put your Supabase service_role or secret key in this file.
+For GitHub Pages, upload the contents of this extracted folder to the repository root.

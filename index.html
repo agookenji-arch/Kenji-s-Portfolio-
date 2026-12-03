@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f47b35">
+  <title>Peach Mango Pie | Management System</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">🥭</div>
+      <p class="eyebrow">PEACH MANGO PIE BUSINESS</p>
+      <h1>Management System</h1>
+      <p class="muted">Sign in with your authorized staff account.</p>
+      <form id="loginForm">
+        <label>Email address<input id="loginEmail" type="email" autocomplete="username" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="primary full" type="submit">Sign in</button>
+        <p id="loginMessage" class="message" aria-live="polite"></p>
+      </form>
+      <p class="tiny muted">Access is restricted to accounts created by the system administrator.</p>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><span>🥭</span><div><strong>Peach Mango Pie</strong><small>Business system</small></div></div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-page="customers">♙ <span>Customers</span></button>
+        <button class="nav-link" data-page="products">▣ <span>Products</span></button>
+        <button class="nav-link" data-page="orders">🛒 <span>Orders</span></button>
+        <button class="nav-link" data-page="reports">▤ <span>Grade-level reports</span></button>
+      </nav>
+      <div class="side-bottom"><div class="user-chip"><span class="avatar">U</span><div><strong id="userEmail">Staff</strong><small id="userRole">Authorized staff</small></div></div><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow" id="pageEyebrow">OVERVIEW</p><h1 id="pageTitle">Dashboard</h1></div><div class="top-actions"><span class="today" id="todayText"></span><span class="status-pill">● Connected</span></div></header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><p class="eyebrow">BUSINESS OVERVIEW</p><h2>Good day! Here's your business at a glance.</h2><p>Monitor customers, orders, and sales in one place.</p></div><div class="welcome-icon">🥧</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon peach">♙</span><div><p>Total customers</p><strong id="statCustomers">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon yellow">🛒</span><div><p>Total orders</p><strong id="statOrders">0</strong></div></article>
+          <article class="stat-card"><span class="stat-icon green">₱</span><div><p>Total sales</p><strong id="statSales">₱0.00</strong></div></article>
+          <article class="stat-card"><span class="stat-icon lilac">◷</span><div><p>Unpaid balance</p><strong id="statBalance">₱0.00</strong></div></article>
+        </div>
+        <div class="panel"><div class="panel-heading"><div><h3>Recent orders</h3><p class="muted">Latest transactions recorded in the system</p></div><button class="outline" data-go="orders">View all orders →</button></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Grade</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrders"></tbody></table></div></div>
+      </section>
+
+      <section id="customersPage" class="page hidden">
+        <div class="toolbar"><div><h2>Customer records</h2><p class="muted">Manage customer information by grade and section.</p></div><button class="primary" id="addCustomerBtn">＋ Add customer</button></div>
+        <div class="panel"><div class="filters"><input id="customerSearch" placeholder="Search name, section, or contact…"><select id="gradeFilter"><option value="">All grade levels</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Grade</th><th>Section</th><th>Contact</th><th>Added</th><th>Actions</th></tr></thead><tbody id="customersTable"></tbody></table></div></div>
+      </section>
+
+      <section id="productsPage" class="page hidden">
+        <div class="toolbar"><div><h2>Products</h2><p class="muted">Maintain the products and selling prices.</p></div><button class="primary" id="addProductBtn">＋ Add product</button></div>
+        <div class="panel"><div class="table-wrap"><table><thead><tr><th>Product</th><th>Description</th><th>Price</th><th>Availability</th><th>Actions</th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
+      </section>
+
+      <section id="ordersPage" class="page hidden">
+        <div class="toolbar"><div><h2>Orders and payments</h2><p class="muted">Record purchases and track payment status.</p></div><button class="primary" id="addOrderBtn">＋ Record order</button></div>
+        <div class="panel"><div class="filters"><input id="orderSearch" placeholder="Search customer or order ID…"><select id="paymentFilter"><option value="">All payment statuses</option><option>Paid</option><option>Partial</option><option>Unpaid</option></select></div><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Grade</th><th>Order date</th><th>Qty</th><th>Total</th><th>Paid</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div>
+      </section>
+
+      <section id="reportsPage" class="page hidden">
+        <div class="toolbar"><div><h2>Grade-level reports</h2><p class="muted">Compare customer counts, orders, and sales for Grades 7–12.</p></div><button class="outline" id="exportReportBtn">↓ Export CSV</button></div>
+        <div class="report-grid" id="gradeReports"></div>
+        <div class="panel"><div class="panel-heading"><div><h3>Sales by grade level</h3><p class="muted">Total order value, based on customer grade.</p></div></div><div id="gradeBars" class="bars"></div></div>
+      </section>
+      <footer>Peach Mango Pie Management System <span>•</span> Currency: Philippine Peso (PHP)</footer>
+    </main>
+  </div>
+
+  <dialog id="recordDialog"><form id="recordForm" method="dialog"><div class="modal-head"><div><p class="eyebrow">RECORD DETAILS</p><h2 id="modalTitle">Add record</h2></div><button type="button" class="icon-btn" id="closeModal">✕</button></div><div id="modalFields" class="modal-fields"></div><p id="modalMessage" class="message"></p><div class="modal-actions"><button type="button" class="outline" id="cancelModal">Cancel</button><button type="submit" class="primary" id="saveRecordBtn">Save record</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
